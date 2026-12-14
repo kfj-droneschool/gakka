@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KFJ 学科一問一答</title>
+<meta name="claude:search" content="スマホで使うドローン国家資格の学科試験の一問一答。二等と一等を切り替え、章ごと・節ごと・間違えた問題だけ・本番と同じ数と時間の模試で三択の問題を解き、解説と教則の根拠を読める。紺と金の見出しに章ごとの色分け。練習問題集、問題アプリ、模擬試験とも。">
+<meta name="description" content="無人航空機操縦者技能証明（二等・一等）の学科試験に向けた一問一答。国土交通省の教則（第5版）をもとにKFJドローンスクールが作った問題を、章ごと・間違えた問題だけ・本番に近い数の模試で練習できます。登録不要・無料、記録は端末の中だけ。">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="学科一問一答">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#0B1F3A;--blue:#1D5FBF;--tint:light-dark(#EEF3FA,#13233D);
+--bg:light-dark(#FFFFFF,#08111F);--panel:light-dark(#F6F8FB,#0E1A2D);--card:light-dark(#FFFFFF,#0E1A2D);
+--ink:light-dark(#0E1726,#E9EEF6);--mute:light-dark(#5A6577,#9AA7BA);--line:light-dark(#DCE2EA,#22314A);
+--ok:light-dark(#17704A,#4CC38A);--okbg:light-dark(#EAF6F0,#10291F);--ng:light-dark(#B42318,#FF7A6E);--ngbg:light-dark(#FDEDEC,#2E1414);
+--gold:#C9A24A;--serif:"Shippori Mincho","Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+--sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;
+--acc:var(--blue);--acc2:var(--navy);--accbg:var(--tint)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-tab=home]{--acc:light-dark(#1C7CD6,#5BA8F0);--acc2:light-dark(#0B4FA8,#8FC3F7);--accbg:light-dark(#E7F1FC,#0F2340)}
+body[data-tab=chap]{--acc:light-dark(#138A5E,#3CC98F);--acc2:light-dark(#0B6444,#7FDDB4);--accbg:light-dark(#E4F4EC,#0E2A20)}
+body[data-tab=miss]{--acc:light-dark(#D9542B,#FF8A5C);--acc2:light-dark(#A63A17,#FFB394);--accbg:light-dark(#FDEDE6,#331A10)}
+body[data-tab=mock]{--acc:light-dark(#4B4BC8,#9494F7);--acc2:light-dark(#2F2F96,#BDBDFB);--accbg:light-dark(#ECECFB,#1C1C3D)}
+body[data-tab=setup]{--acc:light-dark(#B8801A,#E6B652);--acc2:light-dark(#86590B,#F2D08A);--accbg:light-dark(#FBF2DF,#33270F)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip;letter-spacing:.02em;background:linear-gradient(180deg,var(--accbg) 0,var(--panel) 420px) no-repeat,var(--panel)}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header.top{color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 18px;position:sticky;top:0;z-index:5;background:linear-gradient(120deg,#0B1F3A 0%,#12325E 55%,#1A4C8C 100%);box-shadow:inset 0 -3px 0 var(--acc),0 8px 20px -14px rgba(11,31,58,.8)}
+header.top:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);opacity:.8}
+.top .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand .kfjlogo{width:44px;height:44px;border-radius:8px;border:1px solid rgba(230,205,146,.45);flex:0 0 auto}
+.brand small{display:block;font-size:12px;color:var(--gold);letter-spacing:.18em}
+.brand h1{margin:2px 0 0;font:700 clamp(20px,5.6vw,27px)/1.1 var(--serif);letter-spacing:.1em;white-space:nowrap}
+.top .side{display:flex;align-items:flex-end;gap:12px}
+.top .gr{white-space:nowrap;font:700 15px var(--serif);letter-spacing:.08em;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;background:transparent;color:#fff;min-height:40px}
+.gear{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;flex:none}
+.gear svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:760px;margin:0 auto;padding:18px 16px calc(110px + env(safe-area-inset-bottom))}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--card);border:1px solid light-dark(#E2E8F0,#22314A);border-radius:10px;padding:18px;margin:0 0 16px;box-shadow:0 10px 24px -18px rgba(11,31,58,.45)}
+.card h2{font:700 19px/1.3 var(--serif);margin:0 0 14px;letter-spacing:.08em;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;border-left:4px solid var(--acc);padding-left:12px;margin-left:-2px}
+.card h2 small{font:500 13px var(--sans);color:var(--mute);letter-spacing:.04em}
+.lbl{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px;letter-spacing:.06em}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:12px 20px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:17px;font-weight:600;letter-spacing:.08em;text-decoration:none;color:inherit}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;box-shadow:0 8px 18px -12px var(--acc)}
+.btn.wide{width:100%}
+.btn.sm{min-height:46px;font-size:15px;padding:8px 14px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--acc)}
+.btn.danger{color:var(--ng)}
+.btn[disabled]{opacity:.45;cursor:default;box-shadow:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btns .btn{flex:1 1 140px}
+.big{display:block;width:100%;min-height:88px;border:0;border-radius:12px;font:800 26px/1.2 var(--serif);letter-spacing:.2em;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 14px 28px -16px var(--acc);text-align:center;padding:14px}
+.big small{display:block;font:500 14px var(--sans);letter-spacing:.08em;margin-top:8px;opacity:.88}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg button{min-height:52px;border:0;background:transparent;font-size:16px;font-weight:600;letter-spacing:.06em}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font:700 26px/1.2 var(--serif);letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--acc2)}
+.stats span{font-size:13px;color:var(--mute)}
+.note{background:var(--accbg);border-left:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.65}
+.note.warn{background:var(--ngbg);border-left-color:var(--ng)}
+.foot{font-size:13px;color:var(--mute);line-height:1.75;margin-top:8px}
+.foot a{color:var(--acc)}
+.empty{color:var(--mute);text-align:center;padding:18px 0;font-size:15px}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.rowbtn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;background:none;border:0;padding:13px 2px;min-height:62px;align-items:center}
+.rowbtn .d{font:700 16px/1.45 var(--serif);letter-spacing:.04em}
+.rowbtn .m{grid-column:1;color:var(--mute);font-size:13px;line-height:1.5}
+.rowbtn .r{grid-row:1/3;grid-column:2;text-align:right;font:700 18px var(--serif);font-variant-numeric:tabular-nums;color:var(--acc2)}
+.rowbtn .r small{display:block;font:500 12px var(--sans);color:var(--mute)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px;grid-column:1}
+.bar i{display:block;height:100%;background:var(--acc)}
+.sub{padding-left:14px;border-left:2px solid var(--line);margin:0 0 8px 4px}
+.sub .rowbtn{min-height:52px;padding:9px 2px}
+.sub .rowbtn .d{font:600 15px/1.45 var(--sans)}
+.badge{display:inline-block;font:700 12px/1.6 var(--sans);border-radius:4px;padding:1px 8px;letter-spacing:.04em;white-space:nowrap;vertical-align:2px}
+.badge.ng{background:var(--ngbg);color:var(--ng)}.badge.ok{background:var(--okbg);color:var(--ok)}.badge.mute{background:var(--tint);color:var(--mute)}
+/* 問題の画面 */
+body.inq nav.tabs,body.inq header.top{display:none}
+body.inq main{padding-top:calc(10px + env(safe-area-inset-top))}
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.qbar .pos{font:700 17px var(--serif);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.qbar .tm{font:700 17px var(--serif);font-variant-numeric:tabular-nums;color:var(--acc2)}
+.qbar .tm.low{color:var(--ng)}
+.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--acc)}
+.qsec{font-size:13px;color:var(--mute);letter-spacing:.06em;margin-bottom:8px}
+.qtext{font:600 18px/1.75 var(--sans);margin:0 0 16px;white-space:pre-wrap}
+.ch{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:14px 14px;margin:0 0 10px;font-size:16px;line-height:1.6;min-height:60px}
+.ch .k{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font:700 15px var(--serif);color:var(--acc2)}
+.ch[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.ch.ok{border-color:var(--ok);background:var(--okbg)}.ch.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.ch.ng{border-color:var(--ng);background:var(--ngbg)}.ch.ng .k{background:var(--ng);border-color:var(--ng);color:#fff}
+.ch[disabled]{cursor:default}
+.verdict{font:800 24px var(--serif);letter-spacing:.2em;margin:6px 0 8px}
+.verdict.ok{color:var(--ok)}.verdict.ng{color:var(--ng)}
+.exp{font-size:15px;line-height:1.75}
+.ev{margin-top:10px;font-size:14px;color:var(--mute);line-height:1.7;border-top:1px dashed var(--line);padding-top:10px}
+.ev b{color:var(--ink);font-weight:600}
+.star{min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 14px;font-size:15px}
+.star[aria-pressed=true]{border-color:var(--gold);color:light-dark(#86590B,#F2D08A);background:light-dark(#FBF2DF,#33270F)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.grid button{min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:700 15px var(--serif);font-variant-numeric:tabular-nums}
+.grid button.done{background:var(--accbg);border-color:var(--acc)}
+.grid button.flag{box-shadow:inset 0 -3px 0 var(--gold)}
+.grid button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.grid button.ng{background:var(--ngbg);border-color:var(--ng);color:var(--ng)}
+.score{text-align:center;padding:8px 0 4px}
+.score .n{font:800 64px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--acc2)}
+.score .n small{font-size:24px;color:var(--mute)}
+.score .p{margin-top:10px;font:700 20px var(--serif);letter-spacing:.12em}
+.score .p.ok{color:var(--ok)}.score .p.ng{color:var(--ng)}
+table.t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.t th{font-weight:600;color:var(--mute);font-size:12px;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.t td{padding:9px 4px;border-bottom:1px solid var(--line)}
+.t td.n{text-align:right;white-space:nowrap}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;color:var(--mute);text-decoration:none;font-size:13px;letter-spacing:.1em;font-weight:600}
+nav.tabs a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--c);opacity:.55}
+nav.tabs a[data-v=home]{--c:light-dark(#1C7CD6,#5BA8F0)}nav.tabs a[data-v=chap]{--c:light-dark(#138A5E,#3CC98F)}nav.tabs a[data-v=miss]{--c:light-dark(#D9542B,#FF8A5C)}nav.tabs a[data-v=mock]{--c:light-dark(#4B4BC8,#9494F7)}
+nav.tabs a.on{color:var(--c)}
+nav.tabs a.on svg{opacity:1;background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:999px;padding:3px 12px;width:48px;height:30px;box-sizing:border-box}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,12,24,.55)}
+dialog .dh{background:linear-gradient(120deg,#0B1F3A,#1A4C8C);box-shadow:inset 0 -2px 0 var(--gold);color:#fff;padding:16px 20px;font:700 19px var(--serif);letter-spacing:.08em;position:sticky;top:0;z-index:1}
+dialog .dh:focus{outline:none}
+dialog .db{padding:18px 20px 22px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--navy);color:#fff;border-radius:10px;padding:12px 16px;display:none;z-index:20;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);max-width:calc(100vw - 24px);font-size:15px}
+.toast.on{display:block}
+.sect{font:700 15px var(--serif);letter-spacing:.1em;color:var(--acc2);margin:20px 0 4px}
+@media(hover:hover){.btn,.ch,.rowbtn,.big{transition:transform .15s,box-shadow .15s,background-color .15s}.btn:hover,.big:hover{transform:translateY(-1px);box-shadow:0 8px 18px -12px rgba(11,31,58,.5)}.rowbtn:hover{background:var(--accbg)}.ch:not([disabled]):hover{border-color:var(--acc);transform:translateY(-1px)}}
+@media(max-width:380px){.big{font-size:22px}.score .n{font-size:54px}}
+</style>
+</head>
+<body data-tab="home">
+<header class="top"><div class="row">
+<div class="brand"><img class="kfjlogo" src="kfj-logo.png" alt="KFJドローンスクールのロゴ" width="44" height="44"><div><small>KFJ ドローンスクール</small><h1>学科一問一答</h1></div></div>
+<div class="side"><button type="button" class="gr" id="grBtn" aria-label="二等と一等を切り替える"></button><a class="gear" href="#setup" aria-label="設定"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a></div>
+</div></header>
+
+<main>
+<div id="storeWarn"></div>
+<section class="view" id="v-home"></section>
+<section class="view" id="v-chap"></section>
+<section class="view" id="v-miss"></section>
+<section class="view" id="v-mock"></section>
+<section class="view" id="v-setup"></section>
+<section class="view" id="v-q"></section>
+</main>
+
+<nav class="tabs" id="tabs">
+<a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>ホーム</a>
+<a href="#chap" data-v="chap"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>章ごと</a>
+<a href="#miss" data-v="miss"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>間違い</a>
+<a href="#mock" data-v="mock"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>模試</a>
+</nav>
+
+<dialog id="dlg"><div class="dh" id="dlgH" tabindex="-1"></div><div class="db" id="dlgB"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script src="mondai.js"></script>
+<script>
+{
+/* ========== 問題 ========== */
+const D=self.KFJ_GAKKA||{q:[],ver:"",src:""};
+const Q=D.q;const QI={};Q.forEach(x=>QI[x.id]=x);
+const GROUPS=[
+ {k:"2",n:"2章 操縦者の心得",m:s=>s.startsWith("2")},
+ {k:"3.1",n:"3章 航空法",m:s=>s.startsWith("3.1")},
+ {k:"3.2",n:"3章 航空法以外の法令等",m:s=>s.startsWith("3.2")},
+ {k:"4",n:"4章 無人航空機のシステム",m:s=>s.startsWith("4")},
+ {k:"5",n:"5章 操縦者と運航体制",m:s=>s.startsWith("5")},
+ {k:"6",n:"6章 運航上のリスク管理",m:s=>s.startsWith("6")}];
+const SEC2={"2.1":"操縦者の役割と責任","2.2":"安全な飛行の確保","2.3":"事故が起きた時の対応","3.1.1(1)":"無人航空機の定義","3.1.1(2)":"規制の概要","3.1.1(3)":"航空機の運航ルール等","3.1.2(1)":"無人航空機の登録","3.1.2(2)":"特定飛行の補足事項等","3.1.2(3)":"操縦者等の義務","3.1.2(4)":"運航管理体制","3.1.2(5)":"技能証明制度","3.2.1":"小型無人機等飛行禁止法","3.2.2":"電波法","3.2.3":"その他の法令等","3.2.4":"飛行自粛要請空域","4.1":"機体の特徴（種類別）","4.2":"機体の特徴（飛行方法別）","4.3":"飛行原理と飛行性能","4.4":"機体の構成","4.5":"機体以外の要素技術","4.6":"整備・点検・保管・交換・廃棄","5.1":"行動規範と遵守事項","5.2":"操縦知識","5.3":"操縦者のパフォーマンス","5.4":"CRMと補助者","6.1":"運航リスクの評価と計画","6.2":"気象","6.3":"機体の種類に応じたリスク","6.4":"飛行の方法に応じたリスク"};
+const subKey=s=>{const m=s.match(/^(\d+\.\d+)(\.\d+)?(\(\d+\))?/);if(!m)return s;if(m[1]==="3.1")return m[1]+(m[2]||"")+(m[3]||"");return m[1].startsWith("3.")?(m[1]+(m[2]||"")):m[1]};
+const groupOf=s=>GROUPS.find(g=>g.m(s))||GROUPS[0];
+const MOCK={2:{n:50,min:30,pass:.8},1:{n:70,min:75,pass:.9}};
+const inClaude=!!(window.claude&&window.claude.use);
+
+/* ========== 保存（端末の中だけ） ========== */
+const KEY="kfj-gakka-v1";
+const blank=()=>({v:1,grade:2,h:{},star:[],mocks:[],days:{},prefs:{n:10,theme:"auto"},cur:null});
+let S,storeOk=true;
+try{const raw=localStorage.getItem(KEY);S=raw?Object.assign(blank(),JSON.parse(raw)):blank();localStorage.setItem(KEY+"-p","1");localStorage.removeItem(KEY+"-p")}catch(e){storeOk=false;S=S||blank()}
+S.prefs=Object.assign(blank().prefs,S.prefs||{});
+function save(){if(!storeOk)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storeOk=false;renderWarn()}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+/* ========== 小道具 ========== */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const pct=(k,n)=>n?Math.round(k/n*100):0;
+const gName=g=>g==1?"一等":"二等";
+const pool=g=>Q.filter(x=>x.g==g);
+const KANA=["ア","イ","ウ"];
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2200)}
+function dlg(h,b){$("#dlgH").textContent=h;$("#dlgB").innerHTML=b;const d=$("#dlg");if(!d.open)d.showModal();$("#dlgH").focus();return d}
+function closeDlg(){const d=$("#dlg");if(d.open)d.close()}
+$("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")closeDlg()});
+function applyTheme(){const t=S.prefs.theme;if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t)}
+function renderWarn(){$("#storeWarn").innerHTML=storeOk?"":`<div class="note warn" style="margin-bottom:14px">${inClaude?"この画面（Claudeの中）では、解いた記録を残せません。見た目の確認用です。":"この端末では記録を残せません（ブラウザの「プライベート」モードなど）。解くことはできますが、閉じると記録は消えます。"}</div>`}
+
+/* 記録 */
+function mark(id,ok){const h=S.h[id]||{n:0,k:0,l:0,t:0};h.n++;if(ok)h.k++;h.l=ok?1:0;h.t=Date.now();S.h[id]=h;const d=today();S.days[d]=(S.days[d]||0)+1;save()}
+const isWrong=id=>S.h[id]&&S.h[id].l===0;
+function statsOf(list){let n=0,k=0,done=0;list.forEach(x=>{const h=S.h[x.id];if(h){done++;n+=h.n;k+=h.k}});return{done,total:list.length,acc:pct(k,n)}}
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function streak(){const d=new Date();if(!S.days[ymd(d)])d.setDate(d.getDate()-1);let c=0;while(S.days[ymd(d)]){c++;d.setDate(d.getDate()-1)}return c}
+
+/* おまかせ：まだ解いていない問題と間違えた問題を先に */
+function pickSmart(list,n){const un=shuffle(list.filter(x=>!S.h[x.id])),wr=shuffle(list.filter(x=>isWrong(x.id))),rest=list.filter(x=>S.h[x.id]&&!isWrong(x.id)).sort((a,b)=>(S.h[a.id].k/S.h[a.id].n)-(S.h[b.id].k/S.h[b.id].n)||S.h[a.id].t-S.h[b.id].t);return [...wr.slice(0,Math.ceil(n/3)),...un,...wr.slice(Math.ceil(n/3)),...rest].slice(0,n)}
+
+/* ========== 画面の切り替え ========== */
+const R={};
+function go(){const v=(location.hash||"#home").slice(1).split("/")[0];const name=R[v]?v:"home";if(S.cur&&name!=="q"){/* 途中の問題は残す */}
+ document.body.classList.toggle("inq",name==="q");document.body.dataset.tab=name==="q"?(S.cur?S.cur.tab:"home"):name;
+ document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+name));
+ document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===name));
+ $("#grBtn").textContent=gName(S.grade)+" ▾";R[name]();window.scrollTo(0,0)}
+addEventListener("hashchange",go);
+$("#grBtn").onclick=()=>{S.grade=S.grade==1?2:1;save();toast(gName(S.grade)+"の問題に切り替えました");go()};
+
+/* ========== ホーム ========== */
+R.home=function(){const g=S.grade,P=pool(g),st=statsOf(P),wr=P.filter(x=>isWrong(x.id)).length,td=S.days[today()]||0,sk=streak();
+ const cont=S.cur&&S.cur.kind!=="mock"&&S.cur.g==g&&S.cur.i<S.cur.ids.length?`<a class="btn wide" href="#q" style="margin-bottom:12px">続きから（${S.cur.i+1}問め / ${S.cur.ids.length}問）</a>`:"";
+ const rows=GROUPS.map(G=>{const L=P.filter(x=>G.m(x.sec));if(!L.length)return"";const s=statsOf(L);return`<li><button class="rowbtn" data-go="${G.k}"><span class="d">${esc(G.n)}</span><span class="r">${s.done?s.acc+"%":"—"}<small>${s.done}/${s.total}問</small></span><span class="bar"><i style="width:${pct(s.done,s.total)}%"></i></span></button></li>`}).join("");
+ $("#v-home").innerHTML=`
+ <div class="card"><div class="seg" role="group" aria-label="資格の区分"><button aria-pressed="${g==2}" data-g="2">二等</button><button aria-pressed="${g==1}" data-g="1">一等</button></div>
+ <div class="stats" style="margin-top:16px"><div><b>${st.done}<span style="font-size:14px">/${st.total}</span></b><span>解いた問題</span></div><div><b>${st.done?st.acc+"%":"—"}</b><span>正答率</span></div><div><b>${td}</b><span>${sk>1?`きょう（${sk}日連続）`:"きょう解いた"}</span></div></div></div>
+ ${cont}
+ <button class="big" id="hGo">おまかせで ${S.prefs.n}問<small>まだ解いていない問題と、間違えた問題から出します</small></button>
+ <div class="btns"><a class="btn" href="#miss">間違い（${wr}問）</a><a class="btn" href="#mock">模試（${MOCK[g].n}問）</a></div>
+ <div class="card" style="margin-top:16px"><h2>章ごとの進み具合 <small>押すとその章を解きます</small></h2><ul class="list">${rows||`<li class="empty">問題がありません</li>`}</ul></div>
+ <p class="foot">${esc(gName(g))}の問題は ${P.length}問。国土交通省「無人航空機の飛行の安全に関する教則」（第5版）をもとに KFJ ドローンスクールが作った練習問題で、実際の試験問題ではありません。</p>`;
+ $("#v-home").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S.grade=+b.dataset.g;save();go()});
+ $("#hGo").onclick=()=>start({kind:"smart",ids:pickSmart(P,S.prefs.n).map(x=>x.id),title:"おまかせ",tab:"home"});
+ $("#v-home").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const G=GROUPS.find(x=>x.k===b.dataset.go);startList(P.filter(x=>G.m(x.sec)),G.n,"chap")})};
+
+function startList(L,title,tab){if(!L.length){toast("問題がありません");return}start({kind:"list",ids:pickSmart(L,Math.min(S.prefs.n,L.length)).map(x=>x.id),title,tab})}
+
+/* ========== 章ごと ========== */
+R.chap=function(){const g=S.grade,P=pool(g);let open=R.chap.open||"";
+ const html=GROUPS.map(G=>{const L=P.filter(x=>G.m(x.sec));if(!L.length)return"";const s=statsOf(L);
+  const subs={};L.forEach(x=>{const k=subKey(x.sec);(subs[k]=subs[k]||[]).push(x)});
+  const sub=Object.keys(subs).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(k=>{const t=statsOf(subs[k]),w=subs[k].filter(x=>isWrong(x.id)).length;return`<li><button class="rowbtn" data-sub="${esc(k)}"><span class="d">${esc(k)} ${esc(SEC2[k]||"")}</span><span class="m">${t.done}/${t.total}問 解いた${w?` ・ <span class="badge ng">間違い ${w}</span>`:""}</span><span class="r">${t.done?t.acc+"%":"—"}</span></button></li>`}).join("");
+  return`<div class="card"><h2>${esc(G.n)} <small>${s.total}問 ・ 正答率 ${s.done?s.acc+"%":"—"}</small></h2>
+  <button class="btn pri wide" data-all="${G.k}">この章から ${Math.min(S.prefs.n,L.length)}問</button>
+  <details ${open===G.k?"open":""} data-k="${G.k}" style="margin-top:10px"><summary style="cursor:pointer;color:var(--acc2);font-weight:600;padding:8px 0;min-height:44px">節を選んで解く</summary><ul class="list sub">${sub}</ul></details></div>`}).join("");
+ $("#v-chap").innerHTML=`<div class="note" style="margin-bottom:16px">${esc(gName(g))}の問題です。右上で二等・一等を切り替えられます。</div>`+html;
+ $("#v-chap").querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{const G=GROUPS.find(x=>x.k===b.dataset.all);startList(P.filter(x=>G.m(x.sec)),G.n,"chap")});
+ $("#v-chap").querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{const k=b.dataset.sub;startList(P.filter(x=>subKey(x.sec)===k),k+" "+(SEC2[k]||""),"chap")});
+ $("#v-chap").querySelectorAll("details").forEach(d=>d.ontoggle=()=>{if(d.open)R.chap.open=d.dataset.k})};
+
+/* ========== 間違い・印 ========== */
+R.miss=function(){const g=S.grade,P=pool(g),W=P.filter(x=>isWrong(x.id)),St=P.filter(x=>S.star.includes(x.id));
+ const byG=GROUPS.map(G=>{const n=W.filter(x=>G.m(x.sec)).length;return n?`<li><button class="rowbtn" data-wg="${G.k}"><span class="d">${esc(G.n)}</span><span class="r">${n}問</span></button></li>`:""}).join("");
+ $("#v-miss").innerHTML=`<div class="card"><h2>間違えた問題 <small>${esc(gName(g))}</small></h2>
+ ${W.length?`<p style="margin:0 0 12px">最後に間違えた問題が <b>${W.length}問</b> あります。正解すると、この一覧から外れます。</p><button class="btn pri wide" id="wAll">間違えた問題を解く（${Math.min(W.length,Math.max(S.prefs.n,20))}問）</button><ul class="list" style="margin-top:10px">${byG}</ul>`:`<p class="empty">間違えた問題はありません。${statsOf(P).done?"":"まずはホームの「おまかせ」から解いてみましょう。"}</p>`}</div>
+ <div class="card"><h2>印をつけた問題 <small>${St.length}問</small></h2>${St.length?`<button class="btn wide" id="sAll">印をつけた問題を解く</button>`:`<p class="empty">問題の画面で「☆ 印」を押すと、ここにまとまります。</p>`}</div>`;
+ const wb=$("#wAll");if(wb)wb.onclick=()=>start({kind:"miss",ids:shuffle(W).slice(0,Math.max(S.prefs.n,20)).map(x=>x.id),title:"間違えた問題",tab:"miss"});
+ const sb=$("#sAll");if(sb)sb.onclick=()=>start({kind:"star",ids:shuffle(St).map(x=>x.id),title:"印をつけた問題",tab:"miss"});
+ $("#v-miss").querySelectorAll("[data-wg]").forEach(b=>b.onclick=()=>{const G=GROUPS.find(x=>x.k===b.dataset.wg);start({kind:"miss",ids:shuffle(W.filter(x=>G.m(x.sec))).map(x=>x.id),title:"間違えた問題",tab:"miss"})})};
+
+/* ========== 模試 ========== */
+function mockIds(g){const P=pool(g),n=Math.min(MOCK[g].n,P.length);const by=GROUPS.map(G=>shuffle(P.filter(x=>G.m(x.sec))));const tot=P.length;let want=by.map(L=>Math.floor(L.length/tot*n));let left=n-want.reduce((a,b)=>a+b,0);const order=by.map((L,i)=>[L.length/tot*n-want[i],i]).sort((a,b)=>b[0]-a[0]);for(const [,i] of order){if(left<=0)break;if(want[i]<by[i].length){want[i]++;left--}}
+ return shuffle(by.flatMap((L,i)=>L.slice(0,want[i]))).map(x=>x.id)}
+R.mock=function(){const g=S.grade,M=MOCK[g],P=pool(g),hist=S.mocks.filter(m=>m.g==g).slice(-8).reverse();
+ const cont=S.cur&&S.cur.kind==="mock"&&S.cur.g==g&&!S.cur.fin;
+ $("#v-mock").innerHTML=`<div class="card"><h2>${esc(gName(g))}の模試 <small>${M.n}問 ・ ${M.min}分</small></h2>
+ <p style="margin:0 0 12px">本番と同じ三択・同じ数・同じ時間で解きます。答えは最後にまとめて出ます。途中で前の問題に戻って直せます。</p>
+ ${cont?`<a class="btn pri wide" href="#q">模試の続きにもどる（${S.cur.i+1}問め）</a><button class="btn ghost wide" id="mDrop">この模試をやめる</button>`:`<button class="big" id="mGo">模試をはじめる<small>${M.n}問 ・ ${M.min}分 ・ 合格の目安 ${Math.round(M.pass*100)}%（${Math.ceil(M.n*M.pass)}問）</small></button>`}
+ <p class="foot">合格の目安は、試験の案内にある「合格に最低限必要な正答率」（二等は80%程度、一等は90%程度）に合わせています。問題は${P.length}問の中から章ごとの数に合わせて選びます。</p></div>
+ <div class="card"><h2>これまでの模試</h2>${hist.length?`<table class="t"><thead><tr><th>日時</th><th class="n">点数</th><th class="n">時間</th><th></th></tr></thead><tbody>${hist.map(m=>`<tr><td>${esc(m.d)}</td><td class="n">${m.k}/${m.n}</td><td class="n">${Math.floor(m.s/60)}分${m.s%60}秒</td><td class="n">${m.k/m.n>=MOCK[m.g].pass?`<span class="badge ok">目安以上</span>`:`<span class="badge mute">あと${Math.ceil(m.n*MOCK[m.g].pass)-m.k}問</span>`}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">まだありません。</p>`}</div>`;
+ const b=$("#mGo");if(b)b.onclick=()=>{if(P.length<10){toast("問題が足りません");return}start({kind:"mock",ids:mockIds(g),title:gName(g)+"の模試",tab:"mock",ans:{},flag:[],t0:Date.now(),lim:M.min*60})};
+ const dr=$("#mDrop");if(dr)dr.onclick=()=>{if(confirm("この模試をやめますか（記録は残りません）")){S.cur=null;save();R.mock()}}};
+
+/* ========== 問題を解く ========== */
+function start(cur){if(!cur.ids.length){toast("問題がありません");return}
+ if(S.cur&&S.cur.kind==="mock"&&!S.cur.fin&&cur.kind!=="mock"&&!confirm("途中の模試があります。やめて、こちらを始めますか")){return}
+ cur.g=S.grade;cur.i=0;cur.res=cur.res||{};cur.ord={};cur.ids.forEach(id=>cur.ord[id]=shuffle([0,1,2]));S.cur=cur;save();if(location.hash==="#q")go();else location.hash="#q"}
+let tick=null;
+R.q=function(){clearInterval(tick);const C=S.cur;if(!C||!C.ids.length){location.hash="#home";return}
+ if(C.kind==="mock")return renderMock();
+ if(C.i>=C.ids.length)return renderEnd();
+ const id=C.ids[C.i],x=QI[id];if(!x){C.i++;save();return R.q()}
+ const done=C.res[id]!==undefined;const ord=C.ord[id]||[0,1,2];
+ const ch=ord.map((ci,k)=>{let cls="";if(done){if(ci===x.a)cls="ok";else if(C.res[id].pick===ci)cls="ng"}return`<button class="ch ${cls}" data-ci="${ci}" ${done?"disabled":""}><span class="k">${KANA[k]}</span><span>${esc(x.c[ci])}</span></button>`}).join("");
+ const ok=done&&C.res[id].ok;
+ $("#v-q").innerHTML=`<div class="qbar"><button class="btn sm ghost" id="qQuit">← やめる</button><span class="pos">${C.i+1} / ${C.ids.length}</span><button class="star" id="qStar" aria-pressed="${S.star.includes(id)}">☆ 印</button></div>
+ <div class="prog"><i style="width:${pct(C.i+(done?1:0),C.ids.length)}%"></i></div>
+ <div class="card"><div class="qsec">${esc(C.title)} ・ ${esc(x.sec)} ${esc(x.t)}</div><p class="qtext">${esc(x.q)}</p>${ch}</div>
+ ${done?`<div class="card"><div class="verdict ${ok?"ok":"ng"}">${ok?"○ 正解":"× 不正解"}</div><div class="exp">正解は「${esc(x.c[x.a])}」。${esc(x.e)}</div><div class="ev"><b>教則の根拠</b>（第5版 ${esc(x.sec)} ${esc(x.t)}）<br>「${esc(x.ev)}」</div></div>
+ <button class="big" id="qNext">${C.i+1<C.ids.length?"次の問題へ":"結果を見る"}</button>`:""}`;
+ $("#qQuit").onclick=()=>{location.hash="#"+(C.tab||"home")};
+ $("#qStar").onclick=e=>{const i=S.star.indexOf(id);if(i>=0)S.star.splice(i,1);else S.star.push(id);save();e.currentTarget.setAttribute("aria-pressed",i<0);toast(i<0?"印をつけました":"印を外しました")};
+ if(!done)$("#v-q").querySelectorAll(".ch").forEach(b=>b.onclick=()=>{const pick=+b.dataset.ci,good=pick===x.a;C.res[id]={pick,ok:good};mark(id,good);save();R.q();const n=$("#qNext");if(n)n.scrollIntoView({block:"nearest",behavior:"smooth"})});
+ const n=$("#qNext");if(n)n.onclick=()=>{C.i++;save();R.q();window.scrollTo(0,0)}};
+
+function renderEnd(){const C=S.cur;const ids=C.ids.filter(id=>C.res[id]);const k=ids.filter(id=>C.res[id].ok).length;const wrong=ids.filter(id=>!C.res[id].ok);
+ $("#v-q").innerHTML=`<div class="card"><h2>${esc(C.title)}の結果</h2><div class="score"><div class="n">${k}<small> / ${ids.length}</small></div><div class="p ${k===ids.length?"ok":""}">${k===ids.length?"全問正解":"正答率 "+pct(k,ids.length)+"%"}</div></div>
+ <div class="btns">${wrong.length?`<button class="btn pri" id="eWrong">間違えた ${wrong.length}問をもう一度</button>`:""}<button class="btn ${wrong.length?"":"pri"}" id="eMore">続けて ${S.prefs.n}問</button></div><a class="btn ghost wide" href="#${C.tab||"home"}" id="eBack">もどる</a></div>
+ ${ids.length?`<div class="card"><h2>ふりかえり</h2><ul class="list">${ids.map((id,i)=>{const x=QI[id];return`<li><button class="rowbtn" data-r="${i}"><span class="d">${C.res[id].ok?`<span class="badge ok">○</span>`:`<span class="badge ng">×</span>`} ${esc(x.q.length>46?x.q.slice(0,46)+"…":x.q)}</span><span class="m">${esc(x.sec)} ${esc(x.t)}</span></button></li>`}).join("")}</ul></div>`:""}`;
+ const w=$("#eWrong");if(w)w.onclick=()=>start({kind:"list",ids:shuffle(wrong),title:C.title+"（間違い）",tab:C.tab});
+ $("#eMore").onclick=()=>{const P=pool(S.grade);let L=P;if(C.kind==="list"){const secs=new Set(C.ids.map(id=>groupOf(QI[id].sec).k));L=P.filter(x=>secs.has(groupOf(x.sec).k))}start({kind:C.kind==="list"?"list":"smart",ids:pickSmart(L,S.prefs.n).map(x=>x.id),title:C.kind==="list"?C.title:"おまかせ",tab:C.tab})};
+ $("#eBack").onclick=()=>{S.cur=null;save()};
+ $("#v-q").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>showOne(ids[+b.dataset.r],C.res[ids[+b.dataset.r]].pick))}
+
+function showOne(id,pick){const x=QI[id];dlg(x.sec+" "+x.t,`<p class="qtext" style="font-size:16px">${esc(x.q)}</p>${x.c.map((c,ci)=>`<div class="ch ${ci===x.a?"ok":ci===pick?"ng":""}" style="cursor:default"><span class="k">${ci===x.a?"○":ci===pick?"×":"・"}</span><span>${esc(c)}</span></div>`).join("")}<div class="exp">${esc(x.e)}</div><div class="ev"><b>教則の根拠</b>（第5版 ${esc(x.sec)} ${esc(x.t)}）<br>「${esc(x.ev)}」</div><div class="btns"><button class="btn" id="dClose">閉じる</button></div>`);$("#dClose").onclick=closeDlg}
+
+/* 模試の画面 */
+function renderMock(){const C=S.cur;if(C.fin)return renderMockEnd();
+ const id=C.ids[C.i],x=QI[id],ord=C.ord[id]||[0,1,2],pick=C.ans[id];
+ const left=()=>Math.max(0,C.lim-Math.floor((Date.now()-C.t0)/1000));
+ const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ const answered=Object.keys(C.ans).length;
+ $("#v-q").innerHTML=`<div class="qbar"><button class="btn sm ghost" id="mOut">← 中断</button><span class="pos">${C.i+1} / ${C.ids.length}</span><span class="tm" id="mTm">${fmt(left())}</span></div>
+ <div class="prog"><i style="width:${pct(answered,C.ids.length)}%"></i></div>
+ <div class="card"><div class="qsec">問${C.i+1}</div><p class="qtext">${esc(x.q)}</p>${ord.map((ci,k)=>`<button class="ch" data-ci="${ci}" aria-pressed="${pick===ci}"><span class="k">${KANA[k]}</span><span>${esc(x.c[ci])}</span></button>`).join("")}
+ <button class="star" id="mFlag" aria-pressed="${C.flag.includes(id)}">あとで見直す</button></div>
+ <div class="btns"><button class="btn" id="mPrev" ${C.i?"":"disabled"}>← 前へ</button><button class="btn" id="mList">一覧</button><button class="btn ${C.i+1<C.ids.length?"pri":""}" id="mNext" ${C.i+1<C.ids.length?"":"disabled"}>次へ →</button></div>
+ <button class="btn ${answered===C.ids.length?"pri":""} wide" id="mEnd" style="margin-top:12px">解答を終えて採点する（${answered}/${C.ids.length}問 解答ずみ）</button>`;
+ $("#v-q").querySelectorAll(".ch").forEach(b=>b.onclick=()=>{C.ans[id]=+b.dataset.ci;save();if(C.i+1<C.ids.length){C.i++;save()}renderMock();window.scrollTo(0,0)});
+ $("#mFlag").onclick=e=>{const i=C.flag.indexOf(id);if(i>=0)C.flag.splice(i,1);else C.flag.push(id);save();e.currentTarget.setAttribute("aria-pressed",i<0)};
+ $("#mPrev").onclick=()=>{C.i--;save();renderMock()};$("#mNext").onclick=()=>{C.i++;save();renderMock()};
+ $("#mList").onclick=()=>{dlg("問題の一覧",`<p class="foot" style="margin-top:0">色つき＝解答ずみ、下線＝あとで見直す</p><div class="grid">${C.ids.map((q,i)=>`<button data-j="${i}" class="${C.ans[q]!==undefined?"done":""} ${C.flag.includes(q)?"flag":""}">${i+1}</button>`).join("")}</div><div class="btns"><button class="btn" id="dClose">閉じる</button></div>`);$("#dlgB").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{C.i=+b.dataset.j;save();closeDlg();renderMock()});$("#dClose").onclick=closeDlg};
+ $("#mEnd").onclick=()=>{const rest=C.ids.length-Object.keys(C.ans).length;if(confirm(rest?`まだ ${rest}問 答えていません。採点しますか`:"採点しますか")){finishMock()}};
+ $("#mOut").onclick=()=>{location.hash="#mock"};
+ tick=setInterval(()=>{const s=left(),el=$("#mTm");if(!el){clearInterval(tick);return}el.textContent=fmt(s);el.classList.toggle("low",s<=300);if(s<=0){clearInterval(tick);toast("時間になりました");finishMock()}},1000)}
+function finishMock(){clearInterval(tick);const C=S.cur;C.fin=true;C.sec=Math.min(C.lim,Math.floor((Date.now()-C.t0)/1000));let k=0;C.ids.forEach(id=>{const p=C.ans[id];const ok=p===QI[id].a;if(ok)k++;if(p!==undefined)mark(id,ok);else mark(id,false)});C.k=k;
+ const d=new Date();S.mocks.push({g:C.g,n:C.ids.length,k,s:C.sec,d:`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`});if(S.mocks.length>60)S.mocks=S.mocks.slice(-60);save();renderMockEnd()}
+function renderMockEnd(){const C=S.cur,M=MOCK[C.g],need=Math.ceil(C.ids.length*M.pass),pass=C.k>=need;
+ const rows=GROUPS.map(G=>{const L=C.ids.filter(id=>G.m(QI[id].sec));if(!L.length)return"";const k=L.filter(id=>C.ans[id]===QI[id].a).length;return`<tr><td>${esc(G.n)}</td><td class="n">${k}/${L.length}</td><td class="n">${pct(k,L.length)}%</td></tr>`}).join("");
+ $("#v-q").innerHTML=`<div class="card"><h2>${esc(C.title)}の結果 <small>${Math.floor(C.sec/60)}分${C.sec%60}秒</small></h2><div class="score"><div class="n">${C.k}<small> / ${C.ids.length}</small></div><div class="p ${pass?"ok":"ng"}">${pass?"合格の目安に届きました":`合格の目安（${need}問）まで あと${need-C.k}問`}</div></div>
+ <table class="t" style="margin-top:14px"><thead><tr><th>章</th><th class="n">正解</th><th class="n">正答率</th></tr></thead><tbody>${rows}</tbody></table>
+ <p class="foot">これは練習用の模試です。本番の合否を表すものではありません。</p>
+ <div class="btns"><button class="btn pri" id="rvW">間違えた問題を解く</button><a class="btn" href="#mock" id="rvB">模試の画面へ</a></div></div>
+ <div class="card"><h2>答え合わせ <small>番号を押すと解説</small></h2><div class="grid">${C.ids.map((id,i)=>`<button data-j="${i}" class="${C.ans[id]===QI[id].a?"ok":"ng"}">${i+1}</button>`).join("")}</div></div>`;
+ const wrong=C.ids.filter(id=>C.ans[id]!==QI[id].a);
+ $("#rvW").onclick=()=>{if(!wrong.length){toast("間違えた問題はありません");return}S.cur=null;start({kind:"list",ids:shuffle(wrong),title:"模試で間違えた問題",tab:"mock"})};
+ $("#rvB").onclick=()=>{S.cur=null;save()};
+ $("#v-q").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{const id=C.ids[+b.dataset.j];showOne(id,C.ans[id])})}
+
+/* ========== 設定 ========== */
+R.setup=function(){const p=S.prefs,P2=pool(2),P1=pool(1);
+ $("#v-setup").innerHTML=`<div class="card"><h2>設定</h2>
+ <span class="lbl">1回に解く問題の数</span><div class="seg s3" id="sN">${[10,20,30].map(n=>`<button aria-pressed="${p.n===n}" data-n="${n}">${n}問</button>`).join("")}</div>
+ <span class="lbl">画面の色</span><div class="seg s3" id="sT">${[["auto","スマホに合わせる"],["light","明るい"],["dark","暗い"]].map(([v,n])=>`<button aria-pressed="${p.theme===v}" data-t="${v}">${n}</button>`).join("")}</div></div>
+ <div class="card"><h2>記録 <small>この端末の中だけにあります</small></h2>
+ <p style="margin:0">解いた記録はこのスマホのブラウザの中だけにあり、KFJ のサーバーには送りません。ブラウザのデータを消すと記録も消えます。機種を変えるときは、書き出したファイルを新しいスマホで読み込んでください。</p>
+ <div class="btns"><button class="btn" id="bOut">記録を書き出す</button><button class="btn" id="bIn">記録を読み込む</button></div>
+ <button class="btn ghost danger wide" id="bReset" style="margin-top:8px">記録をすべて消す</button></div>
+ <div class="card"><h2>このアプリについて</h2>
+ <p style="margin:0 0 10px">無人航空機操縦者技能証明（二等・一等）の学科試験に向けた練習問題です。問題は二等 ${P2.length}問・一等 ${P1.length}問で、二等と一等は別の問題です。</p>
+ <p class="foot" style="margin:0">・問題は国土交通省「無人航空機の飛行の安全に関する教則」（第5版、令和8年7月7日公布、令和8年7月14日から学科試験に適用）をもとに、KFJ ドローンスクールが作りました。実際の試験問題ではありません。<br>・解説の「教則の根拠」は、上の教則の文を引用しています。法令や教則は改められることがあるので、最新の教則も確かめてください。<br>・合格の目安は練習のためのものです。本番の合否を約束するものではありません。<br>・登録・広告・課金はありません。電波のない所でも開けます。<br>・問題の版：${esc(D.ver)}<br>・<a href="https://droneschool.kofuji.co.jp/gakka-ichimon-itto/" target="_blank" rel="noopener">このアプリの紹介ページ（KFJ ドローンスクール）</a></p></div>`;
+ $("#sN").querySelectorAll("button").forEach(b=>b.onclick=()=>{p.n=+b.dataset.n;save();R.setup()});
+ $("#sT").querySelectorAll("button").forEach(b=>b.onclick=()=>{p.theme=b.dataset.t;save();applyTheme();R.setup()});
+ $("#bOut").onclick=()=>{const blob=new Blob([JSON.stringify({app:"kfj-gakka",at:new Date().toISOString(),data:S})],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="学科一問一答_記録_"+today()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+ $("#bIn").onclick=()=>$("#fileIn").click();
+ $("#bReset").onclick=()=>{if(confirm("解いた記録・印・模試の記録をすべて消します。元に戻せません。消しますか")){const pr=S.prefs;S=blank();S.prefs=pr;save();toast("記録を消しました");R.setup()}}};
+$("#fileIn").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=="kfj-gakka"||!j.data)throw 0;if(!confirm("いまの記録を、読み込んだ記録に置きかえますか"))return;S=Object.assign(blank(),j.data);save();applyTheme();toast("記録を読み込みました");go()}catch(_){alert("このファイルは読み込めませんでした")}};r.readAsText(f);e.target.value=""};
+
+/* ========== はじまり ========== */
+applyTheme();renderWarn();
+if(!Q.length){$("#v-home").innerHTML=`<div class="note warn">問題のファイル（mondai.js）が読み込めませんでした。</div>`}
+go();
+if("serviceWorker" in navigator&&!inClaude&&window.isSecureContext){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>
+</body>
+</html>
