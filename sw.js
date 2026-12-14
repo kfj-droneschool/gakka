@@ -1,9 +1,9 @@
 // 電波のない所でも開けるように、画面と問題のファイルを端末にしまっておく（ドローン手帳 v12 と同じ作り）
-const CACHE = "kfj-gakka-v1";
+const CACHE = "kfj-gakka-v2"; // 2026-12-15 模試の残り時間の直し
 const FILES = ["./", "./index.html", "./mondai.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./kfj-logo.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {

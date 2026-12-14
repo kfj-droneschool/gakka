@@ -98,7 +98,7 @@ body.inq nav.tabs,body.inq header.top{display:none}
 body.inq main{padding-top:calc(10px + env(safe-area-inset-top))}
 .qbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
 .qbar .pos{font:700 17px var(--serif);font-variant-numeric:tabular-nums;letter-spacing:.06em}
-.qbar .tm{font:700 17px var(--serif);font-variant-numeric:tabular-nums;color:var(--acc2)}
+.qbar .tm{font:700 17px var(--serif);font-variant-numeric:tabular-nums;color:var(--acc2);min-width:4.2em;text-align:right}
 .qbar .tm.low{color:var(--ng)}
 .prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--acc)}
 .qsec{font-size:13px;color:var(--mute);letter-spacing:.06em;margin-bottom:8px}
@@ -287,8 +287,8 @@ function mockIds(g){const P=pool(g),n=Math.min(MOCK[g].n,P.length);const by=GROU
 R.mock=function(){const g=S.grade,M=MOCK[g],P=pool(g),hist=S.mocks.filter(m=>m.g==g).slice(-8).reverse();
  const cont=S.cur&&S.cur.kind==="mock"&&S.cur.g==g&&!S.cur.fin;
  $("#v-mock").innerHTML=`<div class="card"><h2>${esc(gName(g))}の模試 <small>${M.n}問 ・ ${M.min}分</small></h2>
- <p style="margin:0 0 12px">本番と同じ三択・同じ数・同じ時間で解きます。答えは最後にまとめて出ます。途中で前の問題に戻って直せます。</p>
- ${cont?`<a class="btn pri wide" href="#q">模試の続きにもどる（${S.cur.i+1}問め）</a><button class="btn ghost wide" id="mDrop">この模試をやめる</button>`:`<button class="big" id="mGo">模試をはじめる<small>${M.n}問 ・ ${M.min}分 ・ 合格の目安 ${Math.round(M.pass*100)}%（${Math.ceil(M.n*M.pass)}問）</small></button>`}
+ <p style="margin:0 0 12px">本番と同じ三択・同じ数・同じ時間で解きます。答えは最後にまとめて出ます。途中で前の問題に戻って直せます。時間は本番と同じく、画面を離れても止まりません。</p>
+ ${cont?`<a class="btn pri wide" href="#q">${mockLeft(S.cur)>0?`模試の続きにもどる（${S.cur.i+1}問め ・ 残り ${fmtLeft(mockLeft(S.cur))}）`:"時間になりました。採点の結果を見る"}</a><button class="btn ghost wide" id="mDrop">この模試をやめる</button>`:`<button class="big" id="mGo">模試をはじめる<small>${M.n}問 ・ ${M.min}分 ・ 合格の目安 ${Math.round(M.pass*100)}%（${Math.ceil(M.n*M.pass)}問）</small></button>`}
  <p class="foot">合格の目安は、試験の案内にある「合格に最低限必要な正答率」（二等は80%程度、一等は90%程度）に合わせています。問題は${P.length}問の中から章ごとの数に合わせて選びます。</p></div>
  <div class="card"><h2>これまでの模試</h2>${hist.length?`<table class="t"><thead><tr><th>日時</th><th class="n">点数</th><th class="n">時間</th><th></th></tr></thead><tbody>${hist.map(m=>`<tr><td>${esc(m.d)}</td><td class="n">${m.k}/${m.n}</td><td class="n">${Math.floor(m.s/60)}分${m.s%60}秒</td><td class="n">${m.k/m.n>=MOCK[m.g].pass?`<span class="badge ok">目安以上</span>`:`<span class="badge mute">あと${Math.ceil(m.n*MOCK[m.g].pass)-m.k}問</span>`}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">まだありません。</p>`}</div>`;
  const b=$("#mGo");if(b)b.onclick=()=>{if(P.length<10){toast("問題が足りません");return}start({kind:"mock",ids:mockIds(g),title:gName(g)+"の模試",tab:"mock",ans:{},flag:[],t0:Date.now(),lim:M.min*60})};
@@ -296,10 +296,16 @@ R.mock=function(){const g=S.grade,M=MOCK[g],P=pool(g),hist=S.mocks.filter(m=>m.g
 
 /* ========== 問題を解く ========== */
 function start(cur){if(!cur.ids.length){toast("問題がありません");return}
- if(S.cur&&S.cur.kind==="mock"&&!S.cur.fin&&cur.kind!=="mock"&&!confirm("途中の模試があります。やめて、こちらを始めますか")){return}
+ if(S.cur&&S.cur.kind==="mock"&&!S.cur.fin&&!confirm("途中の模試があります。やめて、こちらを始めますか")){return}
  cur.g=S.grade;cur.i=0;cur.res=cur.res||{};cur.ord={};cur.ids.forEach(id=>cur.ord[id]=shuffle([0,1,2]));S.cur=cur;save();if(location.hash==="#q")go();else location.hash="#q"}
-let tick=null;
-R.q=function(){clearInterval(tick);const C=S.cur;if(!C||!C.ids.length){location.hash="#home";return}
+/* 模試の残り時間：数え役はいつも1つだけ。時間は始めた時刻からの差で出すので、スリープや画面の切り替えでずれない */
+let tick=null,tickFn=null;
+function stopTick(){if(tick){clearInterval(tick);tick=null}tickFn=null}
+const mockLeft=C=>Math.max(0,Math.min(C.lim,C.lim-Math.floor((Date.now()-C.t0)/1000)));
+const fmtLeft=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const wake=()=>{if(tickFn&&!document.hidden)tickFn()};
+document.addEventListener("visibilitychange",wake);addEventListener("pageshow",wake);addEventListener("focus",wake);
+R.q=function(){stopTick();const C=S.cur;if(!C||!C.ids.length){location.hash="#home";return}
  if(C.kind==="mock")return renderMock();
  if(C.i>=C.ids.length)return renderEnd();
  const id=C.ids[C.i],x=QI[id];if(!x){C.i++;save();return R.q()}
@@ -328,12 +334,12 @@ function renderEnd(){const C=S.cur;const ids=C.ids.filter(id=>C.res[id]);const k
 function showOne(id,pick){const x=QI[id];dlg(x.sec+" "+x.t,`<p class="qtext" style="font-size:16px">${esc(x.q)}</p>${x.c.map((c,ci)=>`<div class="ch ${ci===x.a?"ok":ci===pick?"ng":""}" style="cursor:default"><span class="k">${ci===x.a?"○":ci===pick?"×":"・"}</span><span>${esc(c)}</span></div>`).join("")}<div class="exp">${esc(x.e)}</div><div class="ev"><b>教則の根拠</b>（第5版 ${esc(x.sec)} ${esc(x.t)}）<br>「${esc(x.ev)}」</div><div class="btns"><button class="btn" id="dClose">閉じる</button></div>`);$("#dClose").onclick=closeDlg}
 
 /* 模試の画面 */
-function renderMock(){const C=S.cur;if(C.fin)return renderMockEnd();
+function renderMock(){stopTick();const C=S.cur;if(C.fin)return renderMockEnd();
+ if(mockLeft(C)<=0){toast("時間になりました");return finishMock()}
  const id=C.ids[C.i],x=QI[id],ord=C.ord[id]||[0,1,2],pick=C.ans[id];
- const left=()=>Math.max(0,C.lim-Math.floor((Date.now()-C.t0)/1000));
- const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ const left=()=>mockLeft(C),fmt=fmtLeft;
  const answered=Object.keys(C.ans).length;
- $("#v-q").innerHTML=`<div class="qbar"><button class="btn sm ghost" id="mOut">← 中断</button><span class="pos">${C.i+1} / ${C.ids.length}</span><span class="tm" id="mTm">${fmt(left())}</span></div>
+ $("#v-q").innerHTML=`<div class="qbar"><button class="btn sm ghost" id="mOut">← もどる</button><span class="pos">${C.i+1} / ${C.ids.length}</span><span class="tm" id="mTm">${fmt(left())}</span></div>
  <div class="prog"><i style="width:${pct(answered,C.ids.length)}%"></i></div>
  <div class="card"><div class="qsec">問${C.i+1}</div><p class="qtext">${esc(x.q)}</p>${ord.map((ci,k)=>`<button class="ch" data-ci="${ci}" aria-pressed="${pick===ci}"><span class="k">${KANA[k]}</span><span>${esc(x.c[ci])}</span></button>`).join("")}
  <button class="star" id="mFlag" aria-pressed="${C.flag.includes(id)}">あとで見直す</button></div>
@@ -345,8 +351,9 @@ function renderMock(){const C=S.cur;if(C.fin)return renderMockEnd();
  $("#mList").onclick=()=>{dlg("問題の一覧",`<p class="foot" style="margin-top:0">色つき＝解答ずみ、下線＝あとで見直す</p><div class="grid">${C.ids.map((q,i)=>`<button data-j="${i}" class="${C.ans[q]!==undefined?"done":""} ${C.flag.includes(q)?"flag":""}">${i+1}</button>`).join("")}</div><div class="btns"><button class="btn" id="dClose">閉じる</button></div>`);$("#dlgB").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{C.i=+b.dataset.j;save();closeDlg();renderMock()});$("#dClose").onclick=closeDlg};
  $("#mEnd").onclick=()=>{const rest=C.ids.length-Object.keys(C.ans).length;if(confirm(rest?`まだ ${rest}問 答えていません。採点しますか`:"採点しますか")){finishMock()}};
  $("#mOut").onclick=()=>{location.hash="#mock"};
- tick=setInterval(()=>{const s=left(),el=$("#mTm");if(!el){clearInterval(tick);return}el.textContent=fmt(s);el.classList.toggle("low",s<=300);if(s<=0){clearInterval(tick);toast("時間になりました");finishMock()}},1000)}
-function finishMock(){clearInterval(tick);const C=S.cur;C.fin=true;C.sec=Math.min(C.lim,Math.floor((Date.now()-C.t0)/1000));let k=0;C.ids.forEach(id=>{const p=C.ans[id];const ok=p===QI[id].a;if(ok)k++;if(p!==undefined)mark(id,ok);else mark(id,false)});C.k=k;
+ tickFn=()=>{const el=$("#mTm");if(!el||S.cur!==C||C.fin){stopTick();return}const s=left(),t=fmt(s);if(el.textContent!==t)el.textContent=t;el.classList.toggle("low",s<=300);if(s<=0){toast("時間になりました");finishMock();if(location.hash!=="#q")location.hash="#q"}};
+ tick=setInterval(tickFn,250)}
+function finishMock(){const C=S.cur;if(!C||C.kind!=="mock"||C.fin)return;stopTick();closeDlg();C.fin=true;C.sec=Math.min(C.lim,Math.floor((Date.now()-C.t0)/1000));let k=0;C.ids.forEach(id=>{const p=C.ans[id];const ok=p===QI[id].a;if(ok)k++;if(p!==undefined)mark(id,ok);else mark(id,false)});C.k=k;
  const d=new Date();S.mocks.push({g:C.g,n:C.ids.length,k,s:C.sec,d:`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`});if(S.mocks.length>60)S.mocks=S.mocks.slice(-60);save();renderMockEnd()}
 function renderMockEnd(){const C=S.cur,M=MOCK[C.g],need=Math.ceil(C.ids.length*M.pass),pass=C.k>=need;
  const rows=GROUPS.map(G=>{const L=C.ids.filter(id=>G.m(QI[id].sec));if(!L.length)return"";const k=L.filter(id=>C.ans[id]===QI[id].a).length;return`<tr><td>${esc(G.n)}</td><td class="n">${k}/${L.length}</td><td class="n">${pct(k,L.length)}%</td></tr>`}).join("");
@@ -377,7 +384,7 @@ R.setup=function(){const p=S.prefs,P2=pool(2),P1=pool(1);
  $("#bOut").onclick=()=>{const blob=new Blob([JSON.stringify({app:"kfj-gakka",at:new Date().toISOString(),data:S})],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="学科一問一答_記録_"+today()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
  $("#bIn").onclick=()=>$("#fileIn").click();
  $("#bReset").onclick=()=>{if(confirm("解いた記録・印・模試の記録をすべて消します。元に戻せません。消しますか")){const pr=S.prefs;S=blank();S.prefs=pr;save();toast("記録を消しました");R.setup()}}};
-$("#fileIn").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=="kfj-gakka"||!j.data)throw 0;if(!confirm("いまの記録を、読み込んだ記録に置きかえますか"))return;S=Object.assign(blank(),j.data);save();applyTheme();toast("記録を読み込みました");go()}catch(_){alert("このファイルは読み込めませんでした")}};r.readAsText(f);e.target.value=""};
+$("#fileIn").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=="kfj-gakka"||!j.data)throw 0;if(!confirm("いまの記録を、読み込んだ記録に置きかえますか"))return;stopTick();S=Object.assign(blank(),j.data);S.prefs=Object.assign(blank().prefs,S.prefs||{});save();applyTheme();toast("記録を読み込みました");go()}catch(_){alert("このファイルは読み込めませんでした")}};r.readAsText(f);e.target.value=""};
 
 /* ========== はじまり ========== */
 applyTheme();renderWarn();
